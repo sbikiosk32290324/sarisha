@@ -1358,7 +1358,7 @@ function Search3(pNo="")
 
 		if (pNo != "") no = pNo;
 
-        $.getJSON("https://script.google.com/macros/s/AKfycbxzGOK9QjKsyEaw9J1udPHc9UNkH2CvyQkR99pTmW-94CasWkF6tKLMQfJtfdFx0DSvsw/exec?page=search&no="+no,
+        $.getJSON("https://script.google.com/macros/s/AKfycbz3aSzjEOTMDjD8fGLRQRU5RkNG5-DjiNN9i9ohicEW1rdUJPMTA9mywEP3U3iWOy-0LQ/exec?page=search&no="+no,
         function (data) {
 
          
@@ -1414,6 +1414,12 @@ document.getElementsByName("wit")[0].value = value[21];
 document.getElementsByName("mtr")[0].value = value[22];
 document.getElementsByName("ttran")[0].value = value[23];
 document.getElementsByName("sl")[0].value = value[24];
+document.getElementsByName("par")[0].value = value[27];
+document.getElementsByName("par1")[0].value = value[28];
+document.getElementsByName("par2")[0].value = value[29];
+document.getElementsByName("tran11")[0].value = value[30];
+document.getElementsByName("rdrmt")[0].value = value[31];
+document.getElementsByName("ssyppf")[0].value = value[32];
 					
                 
               }
@@ -1877,7 +1883,9 @@ function calculateFD() {
     
   
 <th><input type="hidden"  onchange="multiply(this)" id="total23"  name="ab1" value="0" readonly></a></th>       
-<th></th><th></th>
+<tr><td class="top">    	KO TRANSACTION		</td><td>	            <input  type="number" value="0" class="top2"    id="par"    name="par"  >	</td></tr>
+<tr><td class="top">	   SUB KO 3246 TRANSACTION		</td><td>	            <input  type="number" value="0" class="top2"    id="par1"   name="par1"  >	</td></tr>
+<tr><td class="top">	SUBKO 32410 TRANSACTION	</td><td>	                <input  type="number"  value="0" class="top2"   id="par2"    name="par2"  >	</td>
 <th></th>
 <th></th>
 <th></th>
@@ -1917,7 +1925,15 @@ function calculateFD() {
    </div>
  </div>
     <div class="center">
-      <table  ><tr>
+      <table  >
+	  
+	  <tr>
+                                  
+<td class="top">    	TRANSFAR		</td><td>	            <input  type="number" value="0" class="top2"    id="tran11"    name="tran11"  >	</td>
+<td class="top">	    NEFT		</td><td>	            <input  type="number" value="0" class="top2"    id="rdrmt"   name="rdrmt"  >	</td></tr>
+	  
+	  
+	  <tr>
                                   
 <td class="top">    	ACCOUNT		</td><td>	            <input  type="number" value="0" class="top2"    id="acc"    name="acc"  >	</td>
 <td class="top">	    JJBY		</td><td>	            <input  type="number" value="0" class="top2"    id="jjby"   name="jjby"  >	</td></tr>
@@ -1927,8 +1943,8 @@ function calculateFD() {
 <td class="top">	    STDR OPE</td><td>                   <input  type="number" value="0" class="top2"    id="stdr"   name="stdr"  >	</td></tr>
 <tr><td class="top">	RD DEP</td><td>             	    <input  type="number" value="0" class="top2"    id="loan"   name="loan" readonly >	</td>
 <td class="top">	    LOAN DEP</td><td>	                <input  type="number" value="0" class="top2"    id="yono"   name="yono" readonly >	</td></tr>
-<tr><td class="top">	ATM DEP</td><td>	                <input  type="number" value="0" class="top2"    id="rdd"    name="rdd" readonly >	</td>
-<td class="top">	    YONO Cash</td><td>	                <input  type="number" value="0" class="top2"    id="atmd"   name="atmd" readonly >	</td></tr>
+<tr><td class="top">	ATM DEP</td><td>	                <input  type="number" value="0" class="top2"    id="atmd"    name="atmd"     readonly >	</td>
+<td class="top">	    YONO Cash</td><td>	                <input  type="number" value="0" class="top2"  id="rdd"  name="rdd" readonly >	</td></tr>
 <tr><td class="top">	ATM WITHD</td><td>	                <input  type="number" value="0" class="top2"    id="atmw"   name="atmw" readonly >	</td>
 <td class="top">	    AEPS DEP</td><td>               	<input  type="number" value="0" class="top2"    id="aepsd"  name="aepsd" readonly >	</td></tr>
 <tr><td class="top">	AEPS WITHD	</td><td>       	    <input  type="number" value="0" class="top2"    id="aepsw"  name="aepsw" readonly >	</td>
@@ -1936,7 +1952,7 @@ function calculateFD() {
 <tr><td class="top">	WITHD RAWAL		</td><td>   	    <input  type="number" value="0" class="top2"    id="wit"   name="wit" readonly >	</td>
 <td class="top">	    MONY TRAN</td><td>	                <input  type="number" value="0" class="top2"    id="mtr"   name="mtr" readonly >	</td></tr>
 <tr><td class="top">	TOTAL TRAN</td><td>	                <input  type="number" value="0" class="top2" id="ttran" name="ttran" readonly >	</td>
-<td class="top">	    PPF & SSY		</td><td>       	<input  type="number" value="0" class="top4" id="ppf" name="ppf" >	</td></tr>
+<td class="top">	    PPF & SSY		</td><td>       	<input  type="number" value="0" class="top4" id="ppf" name="ssyppf" >	</td></tr>
 <tr><td class="top">	KYC UPDATE		</td><td>   	    <input  type="number" value="0" class="top4" id="ssy" name="ssy"  >	</td>
 <td class="top">	    AOF 	</td><td>               	<input  type="number" value="0" class="top4" id="aof" name="aof"  >	</td></tr>
 <tr><td class="top">	MINI STATEMENT		</td><td>	    <input  type="number" value="0" class="top4" id="kyc" name="kyc"  >	</td>
