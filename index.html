@@ -493,6 +493,43 @@ button:hover span:nth-child(6) {
     transform-origin: right;
 }
 
+ 
+ 
+
+  /* গোল চার্টের ডিজাইন */
+  .pie-chart {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(#ddd 0% 100%);
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+	position: fixed;
+   top: 0%;
+   right: 80%;
+  }
+
+  /* নিচের পার্সেন্টেজ লেখার ডিজাইন */
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+	position: fixed;
+   top: 0%;
+   right: 70%;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+  }
+  .color-box {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border-radius: 3px;
+  }
+
 
 	</style>
 
@@ -1109,7 +1146,7 @@ function Search(pNo="")
 
 		if (pNo != "") no = pNo;
 
-        $.getJSON("https://script.google.com/macros/s/AKfycbwGTLW3ZDFQbBxbyiyBwJfQbxVu04z-iwK6o3KFh9TPDri0K19rMxdVsM2kd6tcOuiTpQ/exec?page=search&no="+no,
+        $.getJSON("https://script.google.com/macros/s/AKfycbxDMMTW8pQVJTux-SfuY1zRj47AsLI6KeKAVTmiWr0lJU-nLYwpcuz_5pQDzNiMjypdMA/exec?page=search&no="+no,
         function (data) {
 
          
@@ -1214,6 +1251,18 @@ function Search(pNo="")
 									document.getElementsByName("ttran")[0].value = value[68];
 		      							document.getElementsByName("bcw")[0].value = value[69];
 		      							document.getElementsByName("bcd")[0].value = value[70];
+										
+document.getElementsByName("par")[0].value = value[89];
+document.getElementsByName("par1")[0].value = value[90];
+document.getElementsByName("par2")[0].value = value[91];
+document.getElementsByName("pfif")[0].value = value[92];
+document.getElementsByName("ssy")[0].value = value[93];
+document.getElementsByName("ppf")[0].value = value[94];
+document.getElementsByName("kyc")[0].value = value[95];
+document.getElementsByName("pfif")[0].value = value[96];
+document.getElementsByName("tran11")[0].value = value[97];
+document.getElementsByName("rdrmt")[0].value = value[98];
+document.getElementsByName("ccb")[0].value = value[99];
               }
              
               i = i + 1;
@@ -1235,7 +1284,7 @@ function Search1(pNo="")
 
 		if (pNo != "") no = pNo;
 
-        $.getJSON("https://script.google.com/macros/s/AKfycbwGTLW3ZDFQbBxbyiyBwJfQbxVu04z-iwK6o3KFh9TPDri0K19rMxdVsM2kd6tcOuiTpQ/exec?page=search&no="+no,
+        $.getJSON("https://script.google.com/macros/s/AKfycbxDMMTW8pQVJTux-SfuY1zRj47AsLI6KeKAVTmiWr0lJU-nLYwpcuz_5pQDzNiMjypdMA/exec?page=search&no="+no,
         function (data) {
 
          
@@ -1339,6 +1388,19 @@ function Search1(pNo="")
 									document.getElementsByName("ttran")[0].value = value[68];
 		      							document.getElementsByName("bcw")[0].value = value[69];
 		      							document.getElementsByName("bcd")[0].value = value[70];
+										
+document.getElementsByName("par")[0].value = value[89];
+document.getElementsByName("par1")[0].value = value[90];
+document.getElementsByName("par2")[0].value = value[91];
+document.getElementsByName("pfif")[0].value = value[92];
+document.getElementsByName("ssy")[0].value = value[93];
+document.getElementsByName("ppf")[0].value = value[94];
+document.getElementsByName("kyc")[0].value = value[95];
+document.getElementsByName("pfif")[0].value = value[96];
+document.getElementsByName("tran11")[0].value = value[97];
+document.getElementsByName("rdrmt")[0].value = value[98];
+document.getElementsByName("ccb")[0].value = value[99];
+
 
               }
              
@@ -1419,7 +1481,7 @@ document.getElementsByName("par1")[0].value = value[28];
 document.getElementsByName("par2")[0].value = value[29];
 document.getElementsByName("tran11")[0].value = value[30];
 document.getElementsByName("rdrmt")[0].value = value[31];
-document.getElementsByName("ssyppf")[0].value = value[32];
+document.getElementsByName("ppf")[0].value = value[32];
 					
                 
               }
@@ -1632,7 +1694,47 @@ function calculateFD() {
         }
     });
 }
+ function updateChart() {
+    // ১. ৩টি ইনপুট থেকে মান নেওয়া
+    let v1 = parseFloat(document.getElementById("par").value) || 0;
+    let v2 = parseFloat(document.getElementById("par1").value) || 0;
+    let v3 = parseFloat(document.getElementById("par2").value) || 0;
 
+    // ২. মোট যোগফল বের করে TOTAL TRAN (ttran) এবং total23-এ বসানো
+    let total = v1 + v2 + v3;
+    document.getElementById("ttran").value = total;
+    document.getElementById("total23").value = total;
+
+    // সব ০ থাকলে চার্ট ধূসর দেখাবে
+    if (total === 0) {
+      document.getElementById("pieChart").style.background = "conic-gradient(#ddd 0% 100%)";
+      document.getElementById("txt1").innerText = "KO TRANSACTION: 0%";
+      document.getElementById("txt2").innerText = "SUB KO 3246: 0%";
+      document.getElementById("txt3").innerText = "SUBKO 32410: 0%";
+      return;
+    }
+
+    // ৩. TOTAL TRAN এর সাথে পার্সেন্টেজ হিসাব করা
+    let p1 = (v1 / total) * 100;
+    let p2 = (v2 / total) * 100;
+    let p3 = (v3 / total) * 100;
+
+    // ৪. গোল বৃত্তে রঙ বসানো
+    let end1 = p1;
+    let end2 = p1 + p2;
+
+    document.getElementById("pieChart").style.background = `conic-gradient(
+      #ff5733 0% ${end1}%,
+      #3380ff ${end1}% ${end2}%,
+      #28a745 ${end2}% 100%
+    )`;
+
+    // ৫. নিচের লেখা আপডেট করা
+    document.getElementById("txt1").innerText = `KO TRANSACTION: ${p1.toFixed(1)}%`;
+    document.getElementById("txt2").innerText = `SUB KO 3246: ${p2.toFixed(1)}%`;
+    document.getElementById("txt3").innerText = `SUBKO 32410: ${p3.toFixed(1)}%`;
+  }
+  
 
     </script>
 	
@@ -1658,12 +1760,15 @@ function calculateFD() {
                <input type="hidden"  id="StartRow" name="StartRow" value="0"> 
                <input type="hidden"  id="RowCount" name="RowCount" value="0"> 
 			   <div id="custom-alert" class="custom-alert">
-<div class="alert-content">
+<div class="alert-content"><div class="position-absolute top-0 end-0"><button id="cancel-btn" type="button" class="btn-close" aria-label="Close"
+                    onclick="cancelAction1()"> </button></div>
 <span id="alert-message"></span>
+
 
 
 <table  onchange="multiply(this)" >
 <thead class="table-success">
+<tr><th></th></tr>
 <tr>
 <th><input   class="note1"  readonly value="OPENING BALANCE "></th> <th ><input class="note" type="number" id="total26_1"   name="ob" value="500000" required readonly></th>
 <th><input   class="note1"  readonly value="OPENING SYSTEM BALANCE "></th> <th >  <input class="note" type="number"   name="osb" id="osb" value="0" ></th>
@@ -1760,8 +1865,11 @@ function calculateFD() {
 <th><input type="number" value="10" readonly class="note" id="note13" name="note13" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity13" name="c10"  /></th>
 <th><input type="number" onchange="multiply(this)" id="total13" class="total" name="amtc10" value="0" readonly></th>
-<th> <a type="button"  onclick="multiply();"><input  readonly value="NEGATIVE BALANCE " class="note1" name="note23" /></a></th>
-<th><a type="button"  onclick="add ();" ><input type="number" value=""class="button button4" readonly id="ac" name="ab"></a></th>
+<th><input  readonly value="Total Nonessue Note " class="note" name="note20" /></th>
+<th><input readonly type="number" id="non" name="Quantity20" class="needs-validation"  onchange="multiply(this)" required></th>
+<th><input type="number" onchange="multiply(this)" id="total20" class="total" class="total" name="total20" value="0" readonly></th>
+
+
 
 <th><input type="hidden" readonly value="ASRAMMORE BALANCE " class="note" name="note17" />  </th>
 <th><input type="hidden" onchange="multiply(this)" class="needs-validation"   name="ap" id="anup" required></th>
@@ -1775,9 +1883,12 @@ function calculateFD() {
 <th><input type="number" value="5" readonly class="note" id="note14" name="note14" /></th>
 <th><input type="number" id="Quantity14" onchange="multiply(this)" class="needs-validation"    name="c5"  /></th>
 <th><input type="number" id="total14" class="total" name="amtc5" value="0" readonly></th>
+<th> <a type="button"  onclick="multiply();"><input  readonly value="NEGATIVE BALANCE " class="note1" name="note23" /></a></th>
 
 <th><input   readonly value="SEORAHATI BALANCE " class="note" name="note18" /> </th>
-<th><input  onchange="multiply(this)" class="needs-validation" name="sp" id="dipika" required></th>
+<th><input  readonly value="OFFICE STATIONERY PAYMENT " class="note" name="note19" /> </th>
+
+
 <th><input type="hidden" onchange="multiply(this)" id="total18" class="total" name="sp1" value="0" readonly></th>
 
 
@@ -1789,8 +1900,10 @@ function calculateFD() {
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity15"  name="c2"  /></th>
 <th><input type="number" onchange="multiply(this)" id="total15" class="total" name="amtc2" value="0" readonly></th>
 
-<th><input  readonly value="OFFICE STATIONERY PAYMENT " class="note" name="note19" /> </th>
+<th><a type="button"  onclick="add ();" ><input type="number" value=""class="button button4" readonly id="ac" name="ab"></a></th>
+<th><input  onchange="multiply(this)" class="needs-validation" name="sp" id="dipika" required></th>
 <th><input type="number" onchange="multiply(this)"  class="needs-validation" name="lb"  id="loan" ></th>
+
 <th><input type="hidden" onchange="multiply(this)" id="total19" class="total" name="lb1" value="0" readonly></th>
 
 
@@ -1801,18 +1914,16 @@ function calculateFD() {
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="Quantity16" name="c1"  /></th>
 <th><input type="number" onchange="multiply(this)" id="total16" class="total" name="amtc1" value="0" readonly></th>
 
-<th><input  readonly value="Total Nonessue Note " class="note" name="note20" /></th>
-<th><input readonly type="number" id="non" name="Quantity20" class="needs-validation"  onchange="multiply(this)" required></th>
-<th><input type="number" onchange="multiply(this)" id="total20" class="total" class="total" name="total20" value="0" readonly></th>
 
+<th ><input  readonly value="CALCULAT CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="ccb"   name="ccb" value="" required readonly> </th>
 
 
 </tr>
 <tr>
 
-<th> <input  readonly value="BC CASH BALANCE " class="note" name="note21" /></th>
+<th> <input  readonly value="CURRENT SYS BAL " class="note" name="note21" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="bc" name="sb"></th>
-<th ><input  readonly value="CLOSING SYSTEM BALANCE" class="note1"  /> </th> <th > <a type="button"  onclick="scb();"><input class="note" type="number" id="csb"   name="csb" value="" required readonly></a> </th>
+<th ><input  readonly value="CLOSING SYS BAL" class="note1"  /> </th> <th > <a type="button"  onclick="scb();"><input class="note" type="number" id="csb"   name="csb" value="" required readonly></a> </th>
 
 
 <th><input  readonly value="EXC " class="note" name="note22" /></th>
@@ -1826,7 +1937,7 @@ function calculateFD() {
 <th><input  readonly value="PENDING CASH " class="note" name="note25" /> </th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="pc" name="pc"></th>
 
-<th ><input  readonly value="CLOSING CASH HANDBALANCE " class="note1"  /> </th> <th > <input class="note" type="number" id="cch"   name="cch" value="" required readonly> </th>
+<th ><input  readonly value="CLOSING CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="cch"   name="cch" value="" required readonly> </th>
 <th ><input  readonly value="Closing TOTAL BALANCE " class="note1" /> </th><th ><input class="note" type="number" id="TH"   name="TH" value="" required readonly> </th>
 
 <th> <input type="hidden" readonly value="MANKHAND BALANCE " class="note" name="note24" /></th>
@@ -1856,7 +1967,7 @@ function calculateFD() {
 <tr>
 	<th colspan="20"></tr>
 
-<tr>  <th colspan="7"><button class="button button4" onclick="myFunction()"><i class="fa fa-save"></i> সংরক্ষণ   </button>
+<tr>  <th colspan="7"><button type="button" class="button button4" onclick="myFunction()"><i class="fa fa-save"></i> সংরক্ষণ   </button>
 
 <p  id="demo"></p></th>  </tr>
 
@@ -1865,10 +1976,7 @@ function calculateFD() {
  </div>
     
                 
-                <button id="cancel-btn" 
-                    onclick="cancelAction1()">
-                    Cancel
-                </button>
+                
             </div>
         </div>
     </div>
@@ -1879,13 +1987,8 @@ function calculateFD() {
      <div class="header">
    <a style="font-size:20px;color:#50fa67">SBI Kiosk Sarisha Group</a>
    <table >
-  <tr>        
-    
   
-<th><input type="hidden"  onchange="multiply(this)" id="total23"  name="ab1" value="0" readonly></a></th>       
-<tr><td class="top">    	KO TRANSACTION		</td><td>	            <input  type="number" value="0" class="top2"    id="par"    name="par"  >	</td></tr>
-<tr><td class="top">	   SUB KO 3246 TRANSACTION		</td><td>	            <input  type="number" value="0" class="top2"    id="par1"   name="par1"  >	</td></tr>
-<tr><td class="top">	SUBKO 32410 TRANSACTION	</td><td>	                <input  type="number"  value="0" class="top2"   id="par2"    name="par2"  >	</td>
+
 <th></th>
 <th></th>
 <th></th>
@@ -1951,8 +2054,8 @@ function calculateFD() {
 <td class="top">	    DEPOSIT		</td><td>	            <input  type="number" value="0" class="top2"    id="dep"   name="dep" readonly >	</td></tr>
 <tr><td class="top">	WITHD RAWAL		</td><td>   	    <input  type="number" value="0" class="top2"    id="wit"   name="wit" readonly >	</td>
 <td class="top">	    MONY TRAN</td><td>	                <input  type="number" value="0" class="top2"    id="mtr"   name="mtr" readonly >	</td></tr>
-<tr><td class="top">	TOTAL TRAN</td><td>	                <input  type="number" value="0" class="top2" id="ttran" name="ttran" readonly >	</td>
-<td class="top">	    PPF & SSY		</td><td>       	<input  type="number" value="0" class="top4" id="ppf" name="ssyppf" >	</td></tr>
+
+<td class="top">	    PPF & SSY		</td><td>       	<input  type="number" value="0" class="top4" id="ppf" name="ppf" >	</td></tr>
 <tr><td class="top">	KYC UPDATE		</td><td>   	    <input  type="number" value="0" class="top4" id="ssy" name="ssy"  >	</td>
 <td class="top">	    AOF 	</td><td>               	<input  type="number" value="0" class="top4" id="aof" name="aof"  >	</td></tr>
 <tr><td class="top">	MINI STATEMENT		</td><td>	    <input  type="number" value="0" class="top4" id="kyc" name="kyc"  >	</td>
@@ -1980,53 +2083,112 @@ function calculateFD() {
 <th class="top"  scope="col"> TOTAL WDL AMT</th> <th > <input    id="twa"   class="top3" name="twa"  ></th>
 
   </tr>
-<tr><th colspan="2" class="right" ><a class="button button4" target="_blank" href="https://docs.google.com/spreadsheets/d/1n25MUoSsZSz-3fiXNb7mQ6X5YcGzhinip1dxYWh10QY/edit?gid=831137797#gid=831137797">TRANSSACTION</a>
-	<th colspan="3" class="right"><a type="button" class="button button4" onclick="Search3();">SHOW REPORT</a></th>              
+<tr><th  class="right" ><a class="button button4" target="_blank" href="https://docs.google.com/spreadsheets/d/1n25MUoSsZSz-3fiXNb7mQ6X5YcGzhinip1dxYWh10QY/edit?gid=831137797#gid=831137797">TRANSSACTION</a>
+	<th  class="right"><a type="button" class="button button4" onclick="Search3();">SHOW REPORT</a></th>  <th  class="right"><a type="button" class="button button4" onclick="sendwhatsapp();">BC report post</a></th>
+		 <th  class="right"><a type="button" class="button button4" onclick="sendreport();">KO report</a></th>
+		  
+</tr>
+ <table>
+    <tr>
+      <th><input type="hidden" id="total23" name="ab1" value="0" readonly></th>
+    </tr>
+    <tr>
+	
+      <td ><input  readonly value="KO 324 TRANSACTION" class="note1"  /></td>
+      <td><input type="number" value="0" class="top2" id="par" name="par" oninput="updateChart()"></td>
+    </tr>
+    <tr>
+      <td ><input  readonly value="SUB KO 3246 TRANSACTION" class="note1"  /></td>
+      <td><input type="number" value="0" class="top2" id="par1" name="par1" oninput="updateChart()"></td>
+    </tr>
+    <tr>
+      <td ><input  readonly value="SUBKO 32410 TRANSACTION" class="note1"  /></td>
+      <td><input type="number" value="0" class="top2" id="par2" name="par2" oninput="updateChart()"></td>
+    </tr>
+    <!-- আপনার নতুন যোগ করা TOTAL TRAN রো -->
+    <tr>
+      <td ><input  readonly value="TOTAL TRAN " class="note1"  /></td>
+      <td><input type="number" value="0" class="top2" id="ttran" name="ttran" readonly></td>
+    </tr>
+  </table>
+
+  <!-- গোল বৃত্ত (Pie Chart) -->
+  
 </tr>
 
 <tr></th>
 </tr>
 <tr><th scope="col" type="hidden"  ></th><th><input type="hidden"  name="sln" id="sln"value="1" readonly ></th>  
 			</tr>
-      <tr><th colspan="3" class="right"><a type="button" class="button button4" onclick="sendwhatsapp();">BC report post</a></th>
-		 <th colspan="3" class="right"><a type="button" class="button button4" onclick="sendreport();">KO report</a></th>
-		  
-</tr>
+      
 </table>
     </div>
+	<div class="pie-chart" onclick="updateChart();" id="pieChart"></div>
+
+  <!-- পার্সেন্টেজ দেখানোর জায়গা -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="color-box" style="background: #ff5733;"></div>
+      <span style="background: #ff5733;" id="txt1">KO 324 Parsentage: 0%</span>
+    </div>
+    <div class="legend-item">
+      <div class="color-box" style="background: #3380ff;"></div>
+      <span style="background: #3380ff;" id="txt2">SUB KO 3246 Parsentage: 0%</span>
+    </div>
+    <div class="legend-item">
+      <div class="color-box" style="background: #28a745;"></div>
+      <span style="background: #28a745;" id="txt3">SUBKO 32410 Parsentage: 0%</span>
+    </div>
+  </div>	
                   
         </form>
-	 </body>
 <script>
-	function myFunction() {
+  // এখানে doPost() থাকা Apps Script Web App-এর /exec URL বসান।
+  const SAVE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTGSaSkUQfCTdMRX6GYb_RqGhSgTZ6ACdTxSQFbJzAjEqe3cYv7hYxqp686X-zGUuCrw/exec";
 
-  let text = "ভালো করে দেখে তবে সংরক্ষণ করবে\nYou will save it if you look carefully..";
-  if (confirm(text) == true) {
-    text = "সংরক্ষণ করা হয়েছে \nSaved";
-	
-  
-        document.getElementById('form').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const formData = new FormData(this);
-            fetch('https://script.google.com/macros/s/AKfycbxfxZw4-3KKttlTLQDaJ9KnzhuIxiYxRmwL4Z7p5tBJFqrF0ic4mbFu1-xpEN3wfnqg4A/exec', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.text())
-            .then(data => {
-                alert(data);
-                this.reset();
-            })
-            .catch(error => console.error('Error:', error));
-        });
-		 }
-		else {
-    text = "বাতিল  করা হয়েছে \nCancelled";
+  async function myFunction() {
+    const form = document.getElementById("form");
+
+    // আপনার mismatch validation বজায় রাখা হয়েছে।
+    if (!validateForm()) return;
+
+    if (SAVE_WEB_APP_URL.includes("PASTE_CORRECT")) {
+      alert("প্রথমে SAVE_WEB_APP_URL-এ সঠিক Apps Script Web App URL বসান।");
+      return;
+    }
+
+    if (!confirm("ভালো করে দেখে তবে সংরক্ষণ করবেন?\nAre you sure you want to save?")) {
+      document.getElementById("demo").textContent = "সংরক্ষণ বাতিল করা হয়েছে।";
+      return;
+    }
+
+    const saveButton = form.querySelector('button[onclick="myFunction()"]');
+    if (saveButton) saveButton.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(SAVE_WEB_APP_URL, {
+        method: "POST",
+        body: formData
+      });
+
+      const result = await response.text();
+      document.getElementById("demo").textContent = result || "সার্ভার থেকে কোনো উত্তর পাওয়া যায়নি।";
+      alert(result || "সার্ভার থেকে কোনো উত্তর পাওয়া যায়নি।");
+
+      // সফলতার বার্তা না এলে ফর্ম খালি করা হবে না।
+      if (/data submitted|success|saved/i.test(result)) {
+        form.reset();
+      }
+    } catch (error) {
+      console.error("Save error:", error);
+      alert("ডাটা পাঠানো যায়নি। ইন্টারনেট ও Apps Script URL পরীক্ষা করুন।\n" + error.message);
+    } finally {
+      if (saveButton) saveButton.disabled = false;
+    }
   }
-  document.getElementById("demo").innerHTML = text;
-}
-       
-    </script>
+</script>
+
    
 	
 	
