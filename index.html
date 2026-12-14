@@ -868,6 +868,17 @@ $(document).ready(function () {
   
        
 });
+function scb1()
+	{
+	var osb1= document.getElementById("map").value;
+var twa1= document.getElementById("twa").value;
+var tda1= document.getElementById("tda").value;
+var bcw1= document.getElementById("bcw").value;
+var bcd1= document.getElementById("bcd").value;
+var note18= document.getElementById("dipika").value;
+var csb1= +(osb1)+ -(twa1)+  +(tda1)+ +(bcw1)+ -(note18);
+      document.getElementById("ccb").value=csb1;
+	}
 
 function scb()
 	{
@@ -1259,7 +1270,7 @@ document.getElementsByName("pfif")[0].value = value[82];
 document.getElementsByName("ssy")[0].value = value[83];
 document.getElementsByName("ppf")[0].value = value[84];
 document.getElementsByName("kyc")[0].value = value[85];
-document.getElementsByName("pfif")[0].value = value[66];
+document.getElementsByName("pfif")[0].value = value[86];
 document.getElementsByName("tran11")[0].value = value[92];
 document.getElementsByName("rdrmt")[0].value = value[93];
 document.getElementsByName("ccb")[0].value = value[94];
@@ -1273,6 +1284,7 @@ document.getElementsByName("ccb")[0].value = value[94];
 		  multiply()
 		  multiply()
 		  updateChart()
+		  scb1()
           }
         });
 		$('#exampleModal').modal('hide');
@@ -1396,7 +1408,7 @@ document.getElementsByName("pfif")[0].value = value[82];
 document.getElementsByName("ssy")[0].value = value[83];
 document.getElementsByName("ppf")[0].value = value[84];
 document.getElementsByName("kyc")[0].value = value[85];
-document.getElementsByName("pfif")[0].value = value[66];
+document.getElementsByName("pfif")[0].value = value[86];
 document.getElementsByName("tran11")[0].value = value[92];
 document.getElementsByName("rdrmt")[0].value = value[93];
 document.getElementsByName("ccb")[0].value = value[94];
@@ -1772,7 +1784,7 @@ function calculateFD() {
 <th><input   class="note1"  readonly value="OPENING BALANCE "></th> <th ><input class="note" type="number" id="total26_1"   name="ob" value="500000" required readonly></th>
 <th><input   class="note1"  readonly value="OPENING SYSTEM BALANCE "></th> <th >  <input class="note" type="number"   name="osb" id="osb" value="0" ></th>
 <th ><input   class="note1"  readonly value="BC WITHDRAWAL"> </th> <th >	<input  type="number" value="0"  class="needs-validation"  id="bcw" name="bcw" >	</th></tr>
-<tr><th ><input   class="note1"  readonly value="OPENING HANDBALANCE"> </th> <th><input class="note" onchange="multiply(this)" type="number" id="1input" name="mpa"  ></th></th>
+<tr><th ><input   class="note1"  readonly value="OPENING HANDBALANCE"> </th> <th><input class="note" onchange="multiply(this)" type="number" id="map" name="mpa"  ></th></th>
 <th><input  readonly value="MISMATCH BALANCE " class="note1" /> </th> <th > <input  type="number" onchange="multiply(this)" class="note" name="mb" id="db" value="0" >  </th>
 <th><input   class="note1"  readonly value="BC DEPOSIT "> </th> <th >	<input  type="number" value="0"  class="needs-validation"  id="bcd" name="bcd"  >	</th></tr>
 <tr>
@@ -1914,17 +1926,17 @@ function calculateFD() {
 <th><input type="number" onchange="multiply(this)" id="total16" class="total" name="amtc1" value="0" readonly></th>
 
 
-<th ><input  readonly value="CALCULAT CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="ccb"   name="ccb" value="" required readonly> </th>
 
+<th><input  readonly value="PENDING CASH " class="note" name="note25" /> </th><th><input type="number" onchange="multiply(this)" class="needs-validation"  id="pc" name="pc"></th>
 
 </tr>
 <tr>
 
 <th> <input  readonly value="CURRENT SYS BAL " class="note" name="note21" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"  id="bc" name="sb"></th>
-<th ><input  readonly value="CLOSING SYS BAL" class="note1"  /> </th> <th > <a type="button"  onclick="scb();"><input class="note" type="number" id="csb"   name="csb" value="" required readonly></a> </th>
 
 
+<th ><input  readonly value="CLOSING CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="cch"   name="cch" value="" required readonly> </th>
 <th><input  readonly value="EXC " class="note" name="note22" /></th>
 <th><input type="number" onchange="multiply(this)" class="needs-validation"   id="exc" name="mp"></th>
 <th><input type="hidden" onchange="multiply(this)" id="total22" class="total" name="mp1" value="0" readonly></th>
@@ -1932,11 +1944,11 @@ function calculateFD() {
 
 </tr>
 <tr>
+<th ><input  readonly value="CLOSING SYS BAL" class="note1"  /> </th> <th > <a type="button"  onclick="scb();"><input class="note" type="number" id="csb"   name="csb" value="" required readonly></a> </th>
 
-<th><input  readonly value="PENDING CASH " class="note" name="note25" /> </th>
-<th><input type="number" onchange="multiply(this)" class="needs-validation"  id="pc" name="pc"></th>
 
-<th ><input  readonly value="CLOSING CASH BAL " class="note1"  /> </th> <th > <input class="note" type="number" id="cch"   name="cch" value="" required readonly> </th>
+<th ><input  readonly value="CALCULAT CASH BAL " class="note1"  /> </th> <th > <a type="button"  onclick="scb1();"> <input class="note" type="number"  id="ccb"   name="ccb" value="" required readonly> </a></th>
+
 <th ><input  readonly value="Closing TOTAL BALANCE " class="note1" /> </th><th ><input class="note" type="number" id="TH"   name="TH" value="" required readonly> </th>
 
 <th> <input type="hidden" readonly value="MANKHAND BALANCE " class="note" name="note24" /></th>
@@ -2407,7 +2419,6 @@ function calculateFD() {
 	
 
 </html>
-
 
 
 
